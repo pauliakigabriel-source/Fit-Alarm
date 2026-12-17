@@ -19,9 +19,9 @@ jobs:
           test -f source/FitAlarm/app/build.gradle.kts
           # Evita conflito entre o accessor Gradle "java" e o pacote java.net no Kotlin DSL.
           sed -i '1i import java.net.URL' source/FitAlarm/app/build.gradle.kts
-          sed -i 's/java\\.net\\.URL(/URL(/g' source/FitAlarm/app/build.gradle.kts
+          sed -i 's/java\.net\.URL(/URL(/g' source/FitAlarm/app/build.gradle.kts
           # Preview usa o método setSurfaceProvider; a propriedade Kotlin não é exposta nesta versão.
-          sed -i 's/preview\\.surfaceProvider = previewView\\.surfaceProvider/preview.setSurfaceProvider(previewView.surfaceProvider)/' source/FitAlarm/app/src/main/java/com/fitalarm/app/ui/ring/CameraPoseView.kt
+          sed -i 's/preview\.surfaceProvider = previewView\.surfaceProvider/preview.setSurfaceProvider(previewView.surfaceProvider)/' source/FitAlarm/app/src/main/java/com/fitalarm/app/ui/ring/CameraPoseView.kt
 
       - uses: actions/setup-java@v4
         with:
