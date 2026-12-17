@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FIT ALARM</string>
+    <string name="channel_ring_name">Alarme tocando</string>
+    <string name="channel_ring_desc">Alarme ativo que só termina depois dos exercícios</string>
+    <string name="channel_reminder_name">Avisos do FIT ALARM</string>
+</resources>
