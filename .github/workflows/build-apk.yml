@@ -11,34 +11,44 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      - name: Preparar projeto Android
+        run: |
+          unzip -q "FitAlarm (1).zip" -d source
+          test -f source/FitAlarm/settings.gradle.kts
+          test -f source/FitAlarm/app/build.gradle.kts
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: android-actions/setup-android@v3
         with:
-          tools: ''
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Verificar projeto Android
-        run: |
-          test -f settings.gradle.kts || test -f settings.gradle
-          test -f app/build.gradle.kts || test -f app/build.gradle
+
       - name: Testes unitários
+        working-directory: source/FitAlarm
         run: gradle testDebugUnitTest --stacktrace
         continue-on-error: true
+
       - name: Gerar APK (debug)
+        working-directory: source/FitAlarm
         run: gradle assembleDebug --stacktrace
+
       - uses: actions/upload-artifact@v4
         with:
           name: FitAlarm-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: source/FitAlarm/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: relatorio-de-testes
-          path: app/build/reports/tests/
+          path: source/FitAlarm/app/build/reports/tests/
           if-no-files-found: ignore
